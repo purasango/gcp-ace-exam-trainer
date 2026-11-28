@@ -55,6 +55,8 @@ Sorular gerçek sınav gibi bilgiyle çözülsün, sınav tekniğiyle (ipucu avl
 - Doğru cevabın konumu dengeli dağılmalı.
 - Bankanın en az %8'i "iki seçenek seçin" tipinde olmalı (şu an 30 soru).
 - Aynı kavramı soran neredeyse aynı iki soru olmamalı.
+- Soru kökleri gerçek sınav gibi senaryo olmalı: şirket bağlamı ve "Google'ın önerdiği yöntem", "en az
+  operasyon yükü", "en düşük maliyet" gibi kısıtlar (ortalama 220 karakterin üzerinde, 150 karakterin altında kök yok).
 
 Yeni soru eklerken `python -m unittest discover -s tests` komutunu çalıştırın.
 

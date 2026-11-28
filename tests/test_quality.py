@@ -56,6 +56,14 @@ class QualityGates(unittest.TestCase):
         for pos, n in Counter(single).items():
             self.assertLess(n / len(single), 0.35, f"doğru cevap {pos}. konumda yığılmış")
 
+    def test_stems_are_scenarios(self):
+        # Gerçek sınav gibi: bağlam ve kısıt içeren senaryo kökleri, kısa tanım soruları değil.
+        for lang in ("tr", "en"):
+            lens = [len(q["question"] if lang == "tr" else q["en"]["question"]) for q in QS]
+            self.assertGreaterEqual(sum(lens) / len(lens), 220, f"{lang}: soru kökleri ortalamada çok kısa")
+            short = [q["id"] for q, n in zip(QS, lens) if n < 150]
+            self.assertEqual(short, [], f"{lang}: çok kısa soru kökleri")
+
     def test_no_near_duplicate_questions(self):
         keys = [(q["id"], _words(q["en"]["question"] + " " +
                                  " ".join(q["en"]["options"][i] for i in q["correct"]))) for q in QS]
