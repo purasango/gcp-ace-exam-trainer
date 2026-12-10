@@ -6,7 +6,7 @@ Her soruda:
 
 Kullanım (internet gerekir; uygulamanın kendisi çevrimdışı çalışır):
     python tools/check_sources.py                 # tüm sorular
-    python tools/check_sources.py ace-012 ace-090 # belirli sorular
+    python tools/check_sources.py cdl-012 cdl-090 # belirli sorular
 
 Google dokümanları değiştiğinde bu betik hangi soruların gözden geçirilmesi gerektiğini gösterir.
 """
@@ -46,7 +46,7 @@ def page_text(url: str, cache: dict) -> str:
     if url not in cache:
         if not is_allowed(url):
             raise ValueError("izin verilmeyen adres")
-        req = urllib.request.Request(url, headers={"User-Agent": "gcp-ace-exam-trainer-source-check"})
+        req = urllib.request.Request(url, headers={"User-Agent": "gcp-exam-trainer-source-check"})
         with _OPENER.open(req, timeout=40) as r:
             body = r.read(MAX_PAGE_BYTES + 1)
             if len(body) > MAX_PAGE_BYTES:
@@ -54,7 +54,12 @@ def page_text(url: str, cache: dict) -> str:
             raw = body.decode("utf-8", "replace")
         raw = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", raw)
         txt = html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
-        cache[url] = re.sub(r"\s+", " ", txt).lower()
+        txt = re.sub(r"\s+", " ", txt).lower()
+        # Bazı sunucular bulunamayan sayfa için 200 ile bir hata sayfası döndürür; bu sayfa
+        # istenen adresi metin olarak içerdiğinden kontrol ifadeleri yanlışlıkla eşleşebilir.
+        if re.search(r"\b404\b.{0,40}(page not found|not found on this server)", txt):
+            raise ValueError("sayfa bulunamadı (404)")
+        cache[url] = txt.replace(url.lower(), " ").replace(url.lower().split("://", 1)[-1], " ")
     return cache[url]
 
 

@@ -11,9 +11,9 @@ UI_LANGS = ("tr", "en")
 
 # anahtar: (Türkçe, English)
 STRINGS: dict[str, tuple[str, str]] = {
-    "app_title": ("GCP ACE Exam Trainer — Associate Cloud Engineer Sınav Pratiği",
-                  "GCP ACE Exam Trainer — Associate Cloud Engineer Exam Practice"),
-    "subtitle": ("Associate Cloud Engineer sınav pratiği • v{v}", "Associate Cloud Engineer exam practice • v{v}"),
+    "app_title": ("GCP CDL Exam Trainer — Cloud Digital Leader Sınav Pratiği",
+                  "GCP CDL Exam Trainer — Cloud Digital Leader Exam Practice"),
+    "subtitle": ("Cloud Digital Leader sınav pratiği • v{v}", "Cloud Digital Leader exam practice • v{v}"),
     "all": ("Tümü", "All"),
     "btn_reset": ("İlerlemeyi sıfırla", "Reset progress"),
     "btn_import": ("JSON içe aktar", "Import JSON"),
@@ -49,6 +49,14 @@ STRINGS: dict[str, tuple[str, str]] = {
                   "To review: {weak}. Real exam: ~{qc} questions / {mins} min."),
     "bank_empty": ("{code} için henüz soru yok. 'JSON içe aktar' ile soru ekleyebilirsiniz.",
                    "No questions for {code} yet. Use 'Import JSON' to add some."),
+    "ready_title": ("Sınav hazırlık skoru", "Exam readiness score"),
+    "ready_start": ("Başlangıç", "Getting started"),
+    "ready_growing": ("Gelişiyor", "Improving"),
+    "ready_almost": ("Neredeyse hazır", "Almost ready"),
+    "ready_ready": ("Hazır görünüyor", "Looks ready"),
+    "ready_weakest": ("En çok çalışılacak alan: {name}", "Focus area: {name}"),
+    "ready_note": ("Resmi alan ağırlıklarına göre bir tahmindir; gerçek sınav sonucunun garantisi değildir.",
+                   "An estimate based on the official domain weights; not a guarantee of the real exam result."),
     "overall": ("{n} cevap • Başarı {acc}", "{n} answers • Score {acc}"),
     "no_questions": ("Soru yok", "No questions"),
     "reset_title": ("Sıfırla", "Reset"),
@@ -148,29 +156,30 @@ STRINGS: dict[str, tuple[str, str]] = {
 
 # Resmi sınav rehberindeki İngilizce bölüm adları
 DOMAIN_EN = {
-    "ACE": {
-        1: "Setting up a cloud solution environment",
-        2: "Planning and implementing a cloud solution",
-        3: "Ensuring the successful operation of a cloud solution",
-        4: "Configuring access and security",
+    "CDL": {
+        1: "Digital Transformation with Google Cloud",
+        2: "Exploring Data Transformation with Google Cloud",
+        3: "Innovating with Google Cloud Artificial Intelligence",
+        4: "Modernize Infrastructure and Applications with Google Cloud",
+        5: "Trust and Security with Google Cloud",
+        6: "Scaling with Google Cloud Operations",
     },
 }
 
 TOPIC_EN = {
-    "Kaynak hiyerarşisi ve faturalandırma": "Resource hierarchy and billing",
-    "gcloud ve Cloud Shell": "gcloud and Cloud Shell",
-    "IAM ve servis hesapları": "IAM and service accounts",
-    "Compute Engine": "Compute Engine",
-    "Instance group ve yük dengeleme": "Instance groups and load balancing",
-    "GKE (Kubernetes)": "GKE (Kubernetes)",
-    "Serverless (Cloud Run, Functions, App Engine)": "Serverless (Cloud Run, Functions, App Engine)",
-    "Cloud Storage": "Cloud Storage",
-    "Veritabanları": "Databases",
-    "VPC ve ağ": "VPC and networking",
-    "Logging ve Monitoring": "Logging and Monitoring",
-    "Veri ve analitik": "Data and analytics",
-    "IaC ve DevOps": "IaC and DevOps",
-    "Gemini ve yapay zekâ araçları": "Gemini and AI tools",
+    "Dijital dönüşüm ve bulutun değeri": "Digital transformation and the value of cloud",
+    "Bulut modelleri ve Google'ın ağı": "Cloud models and Google's network",
+    "Verinin değeri ve yönetişimi": "Value of data and data governance",
+    "Veritabanları ve depolama": "Databases and storage",
+    "Analitik ve veri hatları": "Analytics and data pipelines",
+    "Yapay zekâ ve ML temelleri": "AI and ML fundamentals",
+    "Google Cloud yapay zekâ ürünleri": "Google Cloud AI offerings",
+    "Bulut geçişi ve hesaplama": "Cloud migration and compute",
+    "Uygulama modernizasyonu ve API'ler": "Application modernization and APIs",
+    "Güvenlik temelleri": "Security fundamentals",
+    "Google Cloud güvenlik ürünleri ve güven": "Google Cloud security offerings and trust",
+    "Maliyet yönetimi ve kaynak hiyerarşisi": "Cost management and resource hierarchy",
+    "Operasyon, güvenilirlik ve SRE": "Operations, reliability and SRE",
 }
 
 DIFF_EN = {"kolay": "easy", "orta": "medium", "zor": "hard"}

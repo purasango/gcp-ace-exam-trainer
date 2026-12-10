@@ -50,12 +50,12 @@ class TestStrings(unittest.TestCase):
 
 class TestContentLabels(unittest.TestCase):
     def test_all_topics_and_domains_translated(self):
-        data = json.loads((ROOT / "questions" / "ace.json").read_text(encoding="utf-8"))
+        data = json.loads((ROOT / "questions" / "cdl.json").read_text(encoding="utf-8"))
         qs = data["questions"] if isinstance(data, dict) else data
-        for topic in {q["topic"] for q in qs} | set(EXAMS["ACE"].topics):
+        for topic in {q["topic"] for q in qs} | set(EXAMS["CDL"].topics):
             self.assertIn(topic, i18n.TOPIC_EN)
             self.assertIsNone(TURKISH.search(i18n.TOPIC_EN[topic]), topic)
-        exam = EXAMS["ACE"]
+        exam = EXAMS["CDL"]
         for k in exam.domains:
             self.assertNotEqual(i18n.domain_name(exam, k, "en"), exam.domain_name(k))
             self.assertEqual(i18n.domain_name(exam, k, "tr"), exam.domain_name(k))
@@ -77,7 +77,7 @@ class TestErrorTranslation(unittest.TestCase):
         out = []
         for raw in bad:
             with self.assertRaises(ValidationError) as cm:
-                validate_question(raw, "ACE")
+                validate_question(raw, "CDL")
             out.append(str(cm.exception))
         with tempfile.TemporaryDirectory() as d:
             for name, body in (("a.json", b"{bad"), ("b.json", b"42"), ("c.json", b"[" * 100000)):
@@ -93,11 +93,11 @@ class TestErrorTranslation(unittest.TestCase):
             out.append(str(cm.exception))
             bank = QuestionBank(Path(d), Path(d))
             q = {"question": "Yeni soru?", "options": ["a", "b"], "correct": 0}
-            bank.add_user_questions([q], "ACE")
-            _, errs = bank.add_user_questions([q], "ACE")
+            bank.add_user_questions([q], "CDL")
+            _, errs = bank.add_user_questions([q], "CDL")
             out += errs
             with self.assertRaises(ValueError) as cm:
-                build_session(bank, Stats(Path(d)), "ACE", 5, topics=["yok"])
+                build_session(bank, Stats(Path(d)), "CDL", 5, topics=["yok"])
             out.append(str(cm.exception))
         return out
 

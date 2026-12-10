@@ -1,8 +1,8 @@
 """Sınav tanımları.
 
-Alan (domain) adları ve ağırlıkları Google'ın resmi sınav rehberlerine göre
-yaklaşıktır; Google bunları zaman zaman günceller. Sınava girmeden önce
-https://cloud.google.com/learn/certification adresindeki güncel rehberi kontrol edin.
+Bölüm (domain) adları ve ağırlıkları Google'ın resmi sınav rehberine göredir; Google bunları zaman zaman
+günceller. Sınava girmeden önce https://cloud.google.com/learn/certification/cloud-digital-leader
+adresindeki güncel rehberi kontrol edin.
 """
 from dataclasses import dataclass, field
 
@@ -23,35 +23,36 @@ class Exam:
         return d[0] if d else f"Alan {idx}"
 
 
-# ACE kurslarındaki bölüm yapısına benzer konu başlıkları. Alan ağırlıkları resmi rehbere göredir:
-# https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
-ACE_TOPICS = (
-    "Kaynak hiyerarşisi ve faturalandırma",
-    "gcloud ve Cloud Shell",
-    "IAM ve servis hesapları",
-    "Compute Engine",
-    "Instance group ve yük dengeleme",
-    "GKE (Kubernetes)",
-    "Serverless (Cloud Run, Functions, App Engine)",
-    "Cloud Storage",
-    "Veritabanları",
-    "VPC ve ağ",
-    "Logging ve Monitoring",
-    "Veri ve analitik",
-    "IaC ve DevOps",
-    "Gemini ve yapay zekâ araçları",
+# Resmi rehber (12 Ağustos 2026):
+# https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+CDL_TOPICS = (
+    "Dijital dönüşüm ve bulutun değeri",
+    "Bulut modelleri ve Google'ın ağı",
+    "Verinin değeri ve yönetişimi",
+    "Veritabanları ve depolama",
+    "Analitik ve veri hatları",
+    "Yapay zekâ ve ML temelleri",
+    "Google Cloud yapay zekâ ürünleri",
+    "Bulut geçişi ve hesaplama",
+    "Uygulama modernizasyonu ve API'ler",
+    "Güvenlik temelleri",
+    "Google Cloud güvenlik ürünleri ve güven",
+    "Maliyet yönetimi ve kaynak hiyerarşisi",
+    "Operasyon, güvenilirlik ve SRE",
 )
 
 EXAMS: dict[str, Exam] = {
-    "ACE": Exam(
-        "ACE", "Associate Cloud Engineer", "Associate", 120, 50,
+    "CDL": Exam(
+        "CDL", "Cloud Digital Leader", "Foundational", 90, 55,
         {
-            1: ("Bulut çözüm ortamını kurma", 20),
-            2: ("Bulut çözümünü planlama ve uygulama", 30),
-            3: ("Çözümün başarılı çalışmasını sağlama", 30),
-            4: ("Erişim ve güvenliği yapılandırma", 20),
+            1: ("Google Cloud ile dijital dönüşüm", 18),
+            2: ("Google Cloud ile veri dönüşümü", 18),
+            3: ("Google Cloud yapay zekâsıyla inovasyon", 18),
+            4: ("Altyapı ve uygulamaları modernleştirme", 18),
+            5: ("Google Cloud ile güven ve güvenlik", 18),
+            6: ("Google Cloud operasyonlarıyla ölçeklenme", 10),
         },
-        "ace.json",
-        ACE_TOPICS,
+        "cdl.json",
+        CDL_TOPICS,
     ),
 }

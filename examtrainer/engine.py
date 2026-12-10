@@ -161,3 +161,32 @@ def build_session(bank: QuestionBank, stats: Stats, exam_code: str, n: int,
         # Gerçek sınavın soru başına süresiyle orantılı
         limit = int(exam.minutes * 60 * len(items) / exam.question_count)
     return QuizSession(exam_code, mode, items, limit)
+
+
+READINESS_LEVELS = ((85, "ready"), (70, "almost"), (50, "growing"), (0, "start"))
+
+
+def readiness(bank: QuestionBank, stats: Stats, exam_code: str) -> dict:
+    """Sınav hazırlık tahmini (0-100).
+
+    Her bölümün puanı = başarı oranı × (0,5 + 0,5 × kapsama); kapsama, bölümdeki soruların kaçının
+    en az bir kez çözüldüğüdür. Bölümler resmi sınav ağırlıklarıyla birleştirilir. Hiç çözülmemiş
+    bir bölüm 0 puan alır; böylece yalnızca kolay bölümleri çalışmak skoru şişirmez.
+    Bu bir tahmindir; gerçek sınav sonucunun garantisi değildir."""
+    exam = EXAMS[exam_code]
+    qs = bank.for_exam(exam_code)
+    per_domain, total_w = {}, sum(w for _, w in exam.domains.values())
+    score = 0.0
+    for k, (_, weight) in exam.domains.items():
+        dq = [q for q in qs if q["domain"] == k]
+        seen = [stats.get(q["id"]) for q in dq if stats.get(q["id"])["seen"]]
+        cov = len(seen) / len(dq) if dq else 0.0
+        acc = (sum(s["correct"] for s in seen) / sum(s["seen"] for s in seen)) if seen else 0.0
+        ds = acc * (0.5 + 0.5 * cov)
+        per_domain[k] = {"score": round(100 * ds), "coverage": round(100 * cov), "accuracy": round(100 * acc)}
+        score += weight * ds
+    total = round(100 * score / total_w) if total_w else 0
+    level = next(name for limit, name in READINESS_LEVELS if total >= limit)
+    started = {k: v for k, v in per_domain.items() if v["coverage"] > 0} or per_domain
+    weakest = min(started, key=lambda k: (per_domain[k]["score"], -exam.domains[k][1]))
+    return {"score": total, "level": level, "domains": per_domain, "weakest": weakest}

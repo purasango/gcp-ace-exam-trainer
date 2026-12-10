@@ -9,7 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, font as tkfont, messagebox, ttk
 
 from . import __version__
-from .engine import PASS_PERCENT, QuizSession, build_session
+from .engine import PASS_PERCENT, QuizSession, build_session, readiness
 from . import i18n
 from .exams import EXAMS
 from .store import QuestionBank, Settings, Stats, ValidationError, load_import_file, localized
@@ -104,7 +104,7 @@ class App(tk.Tk):
             # Görev çubuğunda Python logosu yerine uygulamanın kendi simgesi görünsün
             try:
                 import ctypes
-                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GCPACEExamTrainer")
+                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GCPCDLExamTrainer")
             except Exception:
                 pass
         super().__init__()
@@ -188,13 +188,13 @@ class HomeScreen(ttk.Frame):
         self.app = app
         t, ui = app.t, app.ui
         st = app.home_state
-        exam_code = app.settings["last_exam"] if app.settings["last_exam"] in EXAMS else "ACE"
+        exam_code = app.settings["last_exam"] if app.settings["last_exam"] in EXAMS else "CDL"
 
         head = ttk.Frame(self)
         head.pack(fill="x")
         titles = ttk.Frame(head)
         titles.pack(side="left")
-        ttk.Label(titles, text="GCP ACE Exam Trainer", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(titles, text="GCP CDL Exam Trainer", style="Title.TLabel").pack(anchor="w")
         ttk.Label(titles, text=t("subtitle", v=__version__), style="Muted.TLabel").pack(anchor="w")
         # arayüz dili: TR | EN
         sw = ttk.Frame(head)
@@ -267,6 +267,10 @@ class HomeScreen(ttk.Frame):
         right.grid(row=0, column=1, sticky="nsew")
         self.lbl_overall = ttk.Label(right, font=self.app.f_h2, justify="left")
         self.lbl_overall.pack(anchor="w")
+        self.lbl_ready = ttk.Label(right, font=self.app.f_h2, justify="left")
+        self.lbl_ready.pack(anchor="w", pady=(10, 0))
+        self.lbl_ready_note = ttk.Label(right, style="Muted.TLabel", wraplength=300, justify="left")
+        self.lbl_ready_note.pack(anchor="w")
         ttk.Label(right, text=t("by_domain"), style="Muted.TLabel").pack(anchor="w", pady=(12, 2))
         self.dom_frame = ttk.Frame(right)
         self.dom_frame.pack(fill="x")
@@ -341,6 +345,11 @@ class HomeScreen(ttk.Frame):
         cor = sum(self.app.stats.get(q["id"])["correct"] for q in qs)
         acc = pct_text(round(100 * cor / tot)) if tot else "—"
         self.lbl_overall["text"] = t("overall", n=tot, acc=acc)
+        rd = readiness(self.app.bank, self.app.stats, code)
+        self.lbl_ready["text"] = f"{t('ready_title')}: {pct_text(rd['score'])} — {t('ready_' + rd['level'])}"
+        weak_name = i18n.domain_name(exam, rd["weakest"], ui)
+        self.lbl_ready_note["text"] = (t("ready_weakest", name=f"{rd['weakest']}. {weak_name}")
+                                       + "\n" + t("ready_note")) if tot else t("ready_note")
         for w in self.dom_frame.winfo_children():
             w.destroy()
         for k in exam.domains:

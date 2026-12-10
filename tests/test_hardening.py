@@ -16,15 +16,15 @@ GOOD = {"question": "S?", "options": ["a", "b", "c", "d"], "correct": [1]}
 
 class ValidationTypes(unittest.TestCase):
     def test_non_string_exam_is_validation_error(self):  # F3
-        for bad in (7, True, ["ACE"], {"x": 1}, 1.5):
+        for bad in (7, True, ["CDL"], {"x": 1}, 1.5):
             with self.subTest(exam=bad), self.assertRaises(ValidationError):
-                validate_question({**GOOD, "exam": bad}, "ACE")
+                validate_question({**GOOD, "exam": bad}, "CDL")
 
     def test_bool_correct_rejected(self):
         with self.assertRaises(ValidationError):
-            validate_question({**GOOD, "correct": [True]}, "ACE")
+            validate_question({**GOOD, "correct": [True]}, "CDL")
         with self.assertRaises(ValidationError):
-            validate_question({**GOOD, "correct": True}, "ACE")
+            validate_question({**GOOD, "correct": True}, "CDL")
 
     def test_wrong_field_types_only_raise_validation_error(self):
         cases = [("question", ["x"]), ("question", {"a": 1}), ("options", "abcd"), ("options", [["a"], "b"]),
@@ -33,7 +33,7 @@ class ValidationTypes(unittest.TestCase):
         for field, val in cases:
             with self.subTest(field=field):
                 try:
-                    q = validate_question({**GOOD, field: val}, "ACE")
+                    q = validate_question({**GOOD, field: val}, "CDL")
                 except ValidationError:
                     continue
                 # Kabul edildiyse normalize edilmiş türler doğru olmalı
@@ -43,9 +43,9 @@ class ValidationTypes(unittest.TestCase):
 
     def test_length_limits(self):
         with self.assertRaises(ValidationError):
-            validate_question({**GOOD, "question": "x" * 5000}, "ACE")
+            validate_question({**GOOD, "question": "x" * 5000}, "CDL")
         with self.assertRaises(ValidationError):
-            validate_question({**GOOD, "options": ["a" * 2000, "b"]}, "ACE")
+            validate_question({**GOOD, "options": ["a" * 2000, "b"]}, "CDL")
 
 
 class ImportAndStartup(unittest.TestCase):
@@ -54,13 +54,13 @@ class ImportAndStartup(unittest.TestCase):
 
     def test_import_with_bad_exam_reports_error(self):  # F3
         bank = QuestionBank(ROOT / "questions", self.tmp)
-        added, errors = bank.add_user_questions([{**GOOD, "exam": 7}, {**GOOD, "question": "Yeni?"}], "ACE")
+        added, errors = bank.add_user_questions([{**GOOD, "exam": 7}, {**GOOD, "question": "Yeni?"}], "CDL")
         self.assertEqual(added, 1)
         self.assertEqual(len(errors), 1)
 
     def test_startup_survives_malformed_user_records(self):  # F3
         (self.tmp / "user_questions.json").write_text(json.dumps(
-            [{**GOOD, "exam": 7}, "metin", 42, {**GOOD, "question": "Sağlam?", "exam": "ACE", "id": "u1"}]),
+            [{**GOOD, "exam": 7}, "metin", 42, {**GOOD, "question": "Sağlam?", "exam": "CDL", "id": "u1"}]),
             encoding="utf-8")
         bank = QuestionBank(ROOT / "questions", self.tmp)
         self.assertIn("u1", bank.questions)
@@ -81,7 +81,7 @@ class ImportAndStartup(unittest.TestCase):
         (self.tmp / "stats.json").write_text(json.dumps({
             "questions": {"ace-001": {"seen": 1, "correct": 1, "streak": 1, "last": 0}, "ace-002": "x",
                           "ace-003": {"seen": "1"}},
-            "sessions": [{"exam": "ACE"}, 5]}), encoding="utf-8")
+            "sessions": [{"exam": "CDL"}, 5]}), encoding="utf-8")
         st = Stats(self.tmp)
         self.assertEqual(list(st.questions), ["ace-001"])
         self.assertEqual(st.sessions, [])

@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QS = json.loads((ROOT / "questions" / "ace.json").read_text(encoding="utf-8"))
+QS = json.loads((ROOT / "questions" / "cdl.json").read_text(encoding="utf-8"))
 
 ABSOLUTE = re.compile(r"\b(always|never|only|automatically|all|any|every|cannot|can't|no longer|exactly)\b", re.I)
 STOP = set("which what should your with that this from have they their there would about into when does "

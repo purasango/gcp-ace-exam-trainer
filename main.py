@@ -1,4 +1,4 @@
-"""GCP ACE Exam Trainer — başlatıcı.  Kullanım:  python main.py"""
+"""GCP CDL Exam Trainer — başlatıcı.  Kullanım:  python main.py"""
 import sys
 
 if sys.version_info < (3, 10):
