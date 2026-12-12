@@ -16,4 +16,7 @@ Son güncelleme: 2026-12-12 (Bölüm 7'ye geçti)
 - (henüz yok)
 
 ## Quiz sonuçları
-- (henüz yok)
+- 2026-12-12 Data governance mini quiz (İngilizce sorular): 3/3 doğru (DLP, VPC Service Controls, CMEK)
+
+## Tamamlanan konular
+- Data governance ve PII anlatımı yapıldı
