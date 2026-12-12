@@ -1,6 +1,6 @@
 # Çalışma İlerlemesi
 
-Son güncelleme: 2026-12-12 (Bölüm 7'ye geçti)
+Son güncelleme: 2026-12-12 (oturum sonu)
 
 ## Şu anki konum
 - CDL Çalışma Paketi, Bölüm 7: "Veriyi kullanışlı ve erişilebilir kılmak"
@@ -11,6 +11,10 @@ Son güncelleme: 2026-12-12 (Bölüm 7'ye geçti)
 - Transactional: SQL bölgesel -> Cloud SQL, SQL global -> Spanner, NoSQL -> Firestore
 - Analytical: SQL -> BigQuery, NoSQL (IoT, time-series, düşük latency) -> Bigtable
 - Karma -> AlloyDB
+
+## Yarım kalanlar
+- CDL quiz (kapsam içi, İngilizce): Soru 1/3 soruldu (Dataplex, doğru cevap A), cevap bekleniyor.
+- Yan proje: akıllı priz kontrol uygulaması. Kullanıcı önce prizin markasını/uygulamasını (Tuya, Tapo, Kasa, Shelly vb.) öğrenecek. Ayrı bir repoda tutulması önerildi.
 
 ## Tekrar edilecek / zayıf konular
 - (henüz yok)
