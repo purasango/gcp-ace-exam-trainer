@@ -1,9 +1,10 @@
 # Çalışma İlerlemesi
 
-Son güncelleme: 2026-12-12
+Son güncelleme: 2026-12-12 (Bölüm 7'ye geçti)
 
 ## Şu anki konum
-- CDL Çalışma Paketi, Bölüm 5: "Doğru ürünü seçme — karar haritası"
+- CDL Çalışma Paketi, Bölüm 7: "Veriyi kullanışlı ve erişilebilir kılmak"
+- Bölüm 5 (ürün seçme karar haritası) okundu.
 
 ## Ağaç özeti (tekrar için)
 - Unstructured -> Cloud Storage
