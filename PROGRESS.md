@@ -16,7 +16,10 @@ Son güncelleme: 2026-12-12 (Bölüm 7'ye geçti)
 - (henüz yok)
 
 ## Quiz sonuçları
-- 2026-12-12 Data governance mini quiz (İngilizce sorular): 3/3 doğru (DLP, VPC Service Controls, CMEK)
+- 2026-12-12 Data governance mini quiz (İngilizce sorular): 3/3 doğru (DLP, VPC Service Controls, CMEK). Not: Soru 1 (DLP) CDL kapsamında; Soru 2-3 (VPC-SC, CMEK) soru bankasında yok, CDL için fazla teknik olabilir.
+
+## Kapsam notu
+- Soru bankasında (cdl.json) VPC Service Controls, CMEK/Cloud KMS ve PII terimi yok. Quizleri banka ve Çalışma Paketi kapsamında tut: data governance kavramı, Dataplex, DLP, Security Command Center, IAM, paylaşılan sorumluluk.
 
 ## Tamamlanan konular
 - Data governance ve PII anlatımı yapıldı
